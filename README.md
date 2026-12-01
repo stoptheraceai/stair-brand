@@ -25,7 +25,7 @@ Generated files are committed, so installing from GitHub or loading from jsDeliv
 Bun projects (stair-site, stair-admin) install a tagged version:
 
 ```bash
-bun add github:stoptheraceai/stair-brand#v0.1.0
+bun add github:stoptheraceai/stair-brand#v0.1.1
 ```
 
 ```css
@@ -45,8 +45,8 @@ Logos and fonts resolve as `@stair/brand/logos/svg/mark-paper.svg` and `@stair/b
 Plain HTML pages, emails and anything without a bundler load a tag from jsDelivr:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/stoptheraceai/stair-brand@v0.1.0/dist/fonts.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/stoptheraceai/stair-brand@v0.1.0/dist/tokens.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/stoptheraceai/stair-brand@v0.1.1/dist/fonts.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/stoptheraceai/stair-brand@v0.1.1/dist/tokens.css">
 ```
 
 Email clients don't load web fonts or SVG reliably: use the PNGs in `logos/raster/` there.

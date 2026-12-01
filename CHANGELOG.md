@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.1.1 (2026-11-30)
+
+- Fonts: add Outfit 500 and 600 and IBM Plex Mono 500, which STAIR Admin uses.
+
 ## v0.1.0 (2026-11-30)
 
 First cut, seeded from stoptherace.ai as of November 2026.

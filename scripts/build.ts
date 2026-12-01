@@ -76,9 +76,9 @@ export default brand;
 const LATIN =
   'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD';
 const fonts: { pkg: string; family: string; files: [weight: number, style: 'normal' | 'italic'][] }[] = [
-  { pkg: 'outfit', family: 'Outfit', files: [[400, 'normal'], [700, 'normal'], [800, 'normal']] },
+  { pkg: 'outfit', family: 'Outfit', files: [[400, 'normal'], [500, 'normal'], [600, 'normal'], [700, 'normal'], [800, 'normal']] },
   { pkg: 'libre-baskerville', family: 'Libre Baskerville', files: [[400, 'normal'], [400, 'italic'], [700, 'normal']] },
-  { pkg: 'ibm-plex-mono', family: 'IBM Plex Mono', files: [[400, 'normal'], [600, 'normal']] },
+  { pkg: 'ibm-plex-mono', family: 'IBM Plex Mono', files: [[400, 'normal'], [500, 'normal'], [600, 'normal']] },
   { pkg: 'barlow-condensed', family: 'Barlow Condensed', files: [[700, 'normal'], [800, 'normal']] },
 ];
 rmSync(out('fonts'), { recursive: true, force: true });
