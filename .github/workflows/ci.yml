@@ -1,0 +1,18 @@
+name: ci
+on:
+  push: { branches: [main] }
+  pull_request:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run build
+      - name: dist/, fonts/ and logos/ are up to date with tokens.json
+        run: git diff --exit-code -- dist fonts logos
+      - name: No file over 300 KB
+        run: |
+          big=$(git ls-files -z | xargs -0 du -b | awk '$1 > 300000 {print}')
+          if [ -n "$big" ]; then echo "$big"; exit 1; fi

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STAIR Brand Guide</title>
+<meta name="description" content="Colors, type, logos and usage rules for Stop The AI Race.">
+<link rel="icon" href="../logos/raster/favicon-64.png">
+<link rel="stylesheet" href="../dist/fonts.css">
+<link rel="stylesheet" href="../dist/tokens.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--stair-bg); color: var(--stair-fg); font-family: var(--stair-font-body); line-height: 1.6; }
+  a { color: inherit; text-decoration-color: var(--stair-accent); text-underline-offset: 3px; }
+  a:hover { color: var(--stair-accent-hover); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+  .label { font-family: var(--stair-font-mono); font-size: var(--stair-text-xs); letter-spacing: var(--stair-tracking-label); text-transform: uppercase; color: var(--stair-muted); }
+  header.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--stair-line); }
+  header.top img { height: 22px; }
+  button.toggle { font: inherit; font-family: var(--stair-font-mono); font-size: var(--stair-text-xs); letter-spacing: var(--stair-tracking-label); text-transform: uppercase; background: none; color: var(--stair-fg); border: 1px solid var(--stair-line); padding: 8px 12px; cursor: pointer; }
+  .hero { padding: var(--stair-space-9) 0 var(--stair-space-8); }
+  .hero h1 { font-family: var(--stair-font-display); font-weight: 800; font-size: var(--stair-text-4xl); line-height: 0.95; letter-spacing: var(--stair-tracking-tight); text-transform: uppercase; }
+  .hero h1 span { color: var(--stair-accent); }
+  .hero p { max-width: 40rem; margin-top: var(--stair-space-5); font-size: var(--stair-text-lg); }
+  section { padding: var(--stair-space-8) 0; border-top: 1px solid var(--stair-line); }
+  section > h2 { font-family: var(--stair-font-display); font-weight: 800; font-size: var(--stair-text-2xl); text-transform: uppercase; margin: var(--stair-space-2) 0 var(--stair-space-6); }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .swatch { border: 1px solid var(--stair-line); }
+  .swatch .chip { height: 120px; }
+  .swatch .meta { padding: 12px; font-family: var(--stair-font-mono); font-size: var(--stair-text-xs); line-height: 1.5; }
+  .swatch .meta b { display: block; font-family: var(--stair-font-display); font-size: var(--stair-text-md); text-transform: none; letter-spacing: 0; }
+  .swatch .meta p { color: var(--stair-muted); margin-top: 6px; font-family: var(--stair-font-body); font-size: var(--stair-text-sm); }
+  .specimen { display: grid; grid-template-columns: 220px 1fr; gap: 24px; padding: 24px 0; border-bottom: 1px solid var(--stair-line); align-items: baseline; }
+  .specimen:last-child { border-bottom: 0; }
+  .specimen .sample { overflow-wrap: anywhere; }
+  .s-display { font-family: var(--stair-font-display); font-weight: 800; font-size: var(--stair-text-3xl); line-height: 1; text-transform: uppercase; }
+  .s-condensed { font-family: var(--stair-font-condensed); font-weight: 800; font-size: var(--stair-text-3xl); line-height: 1; text-transform: uppercase; }
+  .s-body { font-family: var(--stair-font-body); font-size: var(--stair-text-lg); }
+  .s-mono { font-family: var(--stair-font-mono); font-size: var(--stair-text-sm); letter-spacing: var(--stair-tracking-label); text-transform: uppercase; }
+  .scale div { font-family: var(--stair-font-display); font-weight: 700; line-height: 1.1; padding: 6px 0; display: flex; gap: 16px; align-items: baseline; overflow: hidden; white-space: nowrap; }
+  .scale .label { width: 64px; flex: none; }
+  .logos { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .logo { border: 1px solid var(--stair-line); }
+  .logo .stage { display: grid; place-items: center; padding: 32px; min-height: 220px; }
+  .logo .stage img { max-width: 100%; max-height: 160px; }
+  .logo .stage.black { background: var(--stair-black); }
+  .logo .stage.paper { background: var(--stair-paper); }
+  .logo .meta { padding: 12px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .rules { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .rules h3 { font-family: var(--stair-font-mono); font-size: var(--stair-text-sm); letter-spacing: var(--stair-tracking-label); text-transform: uppercase; margin-bottom: 8px; }
+  .rules li { margin: 0 0 8px 1.1em; }
+  .btn { display: inline-block; font-family: var(--stair-font-mono); font-size: var(--stair-text-sm); font-weight: 600; letter-spacing: var(--stair-tracking-label); text-transform: uppercase; padding: 14px 22px; text-decoration: none; }
+  .btn.primary { background: var(--stair-accent); color: var(--stair-on-accent); }
+  .btn.primary:hover { background: var(--stair-accent-hover); color: var(--stair-on-accent); }
+  .btn.ghost { border: 1px solid var(--stair-fg); }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  pre { font-family: var(--stair-font-mono); font-size: var(--stair-text-sm); background: var(--stair-surface); border: 1px solid var(--stair-line); padding: 16px; overflow-x: auto; line-height: 1.5; }
+  footer { padding: var(--stair-space-7) 0; border-top: 1px solid var(--stair-line); }
+  @media (max-width: 640px) { .specimen { grid-template-columns: 1fr; gap: 8px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img id="topmark" src="../logos/svg/wordmark-line-paper.svg" alt="Stop The AI Race">
+    <button class="toggle" id="toggle" type="button">Paper surface</button>
+  </header>
+
+  <div class="hero">
+    <p class="label">@stair/brand · v0.1 · draft</p>
+    <h1>Brand <span>guide</span></h1>
+    <p>Colors, type, logos and usage rules for Stop The AI Race. Everything here is built from <code>tokens/tokens.json</code> and shipped as CSS variables, so the site, STAIR Admin and anything else stay in step.</p>
+  </div>
+
+  <section>
+    <p class="label">01</p>
+    <h2>Color</h2>
+    <div class="grid" id="swatches"></div>
+  </section>
+
+  <section>
+    <p class="label">02</p>
+    <h2>Type</h2>
+    <div class="specimen"><div><p class="label">Display · Outfit 800</p></div><p class="sample s-display">Stop the race to superintelligence</p></div>
+    <div class="specimen"><div><p class="label">Condensed · Barlow Condensed 800</p></div><p class="sample s-condensed">1,000 people · 17 cities · 6 countries</p></div>
+    <div class="specimen"><div><p class="label">Body · Libre Baskerville</p></div><p class="sample s-body">We build public pressure on frontier AI labs to stop racing, through sustained, nonviolent direct action in front of the labs themselves and local authorities. <em>Italic for quotes and emphasis.</em> <b>Bold for the one thing to remember.</b></p></div>
+    <div class="specimen"><div><p class="label">Labels · IBM Plex Mono</p></div><p class="sample s-mono">Nov 14, 2026 · San Francisco · March</p></div>
+    <div class="scale" style="margin-top:24px">
+      <div style="font-size:var(--stair-text-3xl)"><span class="label">3xl</span>Treaty now</div>
+      <div style="font-size:var(--stair-text-2xl)"><span class="label">2xl</span>Treaty now</div>
+      <div style="font-size:var(--stair-text-xl)"><span class="label">xl</span>Treaty now</div>
+      <div style="font-size:var(--stair-text-lg)"><span class="label">lg</span>Treaty now</div>
+      <div style="font-size:var(--stair-text-md)"><span class="label">md</span>Treaty now</div>
+      <div style="font-size:var(--stair-text-sm)"><span class="label">sm</span>Treaty now</div>
+    </div>
+  </section>
+
+  <section>
+    <p class="label">03</p>
+    <h2>Logos</h2>
+    <div class="logos">
+      <div class="logo"><div class="stage black"><img src="../logos/raster/stop-the-ai-race-800.png" alt=""></div><div class="meta"><span class="label">Primary · spray-paint avatar</span><a class="label" href="../logos/raster/stop-the-ai-race-800.png" download>PNG</a></div></div>
+      <div class="logo"><div class="stage black"><img src="../logos/svg/wordmark-stacked-paper.svg" alt=""></div><div class="meta"><span class="label">Stacked · on black</span><a class="label" href="../logos/svg/wordmark-stacked-paper.svg" download>SVG</a></div></div>
+      <div class="logo"><div class="stage paper"><img src="../logos/svg/wordmark-stacked-black.svg" alt=""></div><div class="meta"><span class="label">Stacked · on paper</span><a class="label" href="../logos/svg/wordmark-stacked-black.svg" download>SVG</a></div></div>
+      <div class="logo"><div class="stage black"><img src="../logos/svg/wordmark-line-paper.svg" alt=""></div><div class="meta"><span class="label">Line · on black</span><a class="label" href="../logos/svg/wordmark-line-paper.svg" download>SVG</a></div></div>
+      <div class="logo"><div class="stage paper"><img src="../logos/svg/wordmark-line-black.svg" alt=""></div><div class="meta"><span class="label">Line · on paper</span><a class="label" href="../logos/svg/wordmark-line-black.svg" download>SVG</a></div></div>
+      <div class="logo"><div class="stage black"><img src="../logos/svg/mark-paper.svg" alt="" style="max-height:120px"></div><div class="meta"><span class="label">Mark · avatars, favicons</span><a class="label" href="../logos/svg/mark-paper.svg" download>SVG</a></div></div>
+    </div>
+    <p class="label" style="margin-top:16px">The SVGs are a clean redraw in Outfit 800. The spray-paint raster stays the social avatar until a designer redraws it.</p>
+  </section>
+
+  <section>
+    <p class="label">04</p>
+    <h2>Buttons and links</h2>
+    <div class="row"><a class="btn primary" href="#">Join the next action</a><a class="btn ghost" href="#">Read the plan</a><a href="#">An inline link</a></div>
+  </section>
+
+  <section>
+    <p class="label">05</p>
+    <h2>Rules</h2>
+    <div class="rules">
+      <div><h3>Do</h3><ul><li>Use red for the one action that matters on a screen, and for the mark.</li><li>Set headlines in Outfit, uppercase or sentence case, tight.</li><li>Use mono labels for dates, places and categories.</li><li>Credit every photographer by name.</li></ul></div>
+      <div><h3>Don't</h3><ul><li>Use red for body text or large backgrounds.</li><li>Recolor, stretch, rotate or outline the logo.</li><li>Put the ring on anything but "AI".</li><li>Add new typefaces without updating this package.</li></ul></div>
+      <div><h3>Voice (placeholder)</h3><ul><li>Plain and direct; name the labs and the ask.</li><li>Facts with sources over adjectives.</li><li>Nonviolent, serious, never cynical.</li><li>The full voice guide comes with the messaging pass.</li></ul></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="label">06</p>
+    <h2>Use it</h2>
+    <pre>bun add github:stoptheraceai/stair-brand#v0.1.0
+
+// in CSS or a bundler entry
+@import '@stair/brand/fonts.css';
+@import '@stair/brand/tokens.css';
+
+/* plain HTML, no bundler */
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/stoptheraceai/stair-brand@v0.1.0/dist/fonts.css"&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/stoptheraceai/stair-brand@v0.1.0/dist/tokens.css"&gt;</pre>
+  </section>
+
+  <footer><p class="label">Stop The AI Race · <a href="https://github.com/stoptheraceai/stair-brand">github.com/stoptheraceai/stair-brand</a></p></footer>
+</div>
+<script type="module">
+  import { brand } from '../dist/tokens.js';
+  const tokensJson = await fetch('../tokens/tokens.json').then((r) => r.json()).catch(() => null);
+  const desc = (k) => tokensJson?.color?.[k]?.$description ?? '';
+  document.getElementById('swatches').innerHTML = Object.entries(brand.color).map(([k, v]) => `
+    <div class="swatch"><div class="chip" style="background:${v}"></div>
+      <div class="meta"><b>${k}</b>${v.toUpperCase()} · --stair-${k}<p>${desc(k)}</p></div></div>`).join('');
+  const root = document.documentElement;
+  const btn = document.getElementById('toggle');
+  const mark = document.getElementById('topmark');
+  btn.addEventListener('click', () => {
+    const light = root.dataset.stairTheme !== 'light';
+    root.dataset.stairTheme = light ? 'light' : 'dark';
+    btn.textContent = light ? 'Black surface' : 'Paper surface';
+    mark.src = `../logos/svg/wordmark-line-${light ? 'black' : 'paper'}.svg`;
+  });
+</script>
+</body>
+</html>
